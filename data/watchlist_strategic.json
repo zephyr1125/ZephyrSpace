@@ -1,0 +1,8 @@
+{
+  "version": 7,
+  "watchlistLevel": "S_STRATEGIC",
+  "updated_at": "2026-11-05",
+  "entries": [],
+  "valuation_certainty_scale": "0.00-1.00; measures target-price reliability, not company quality",
+  "buy_price_formula": "target_price * (0.68 + 0.14 * valuation_certainty)"
+}

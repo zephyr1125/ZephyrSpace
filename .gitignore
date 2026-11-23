@@ -92,3 +92,201 @@ scripts/deep_data/
 scripts/runze_deep_data/
 scripts/todo_data/
 !.gitignore
+# =========================
+# Eval 运行产物（可再生，体积大不入库）
+# =========================
+evals/reports/**/live/**/claude_stream.jsonl
+evals/reports/**/.live/
+
+# 研究过程产物；证据、底稿和最终裁决保留，见 docs/git-artifact-policy.md
+/data/reviews/**/writer/**/*.md
+/data/reviews/**/writer/audit-*.py
+/data/reviews/**/sol/
+/data/reviews/**/astra/
+/data/reviews/**/anonymous*/
+/data/reviews/**/recheck-normalized*/
+/data/reviews/**/review-sources.json
+/data/reviews/**/review-facts/
+/data/reviews/**/review-reasoning/
+/data/reviews/**/frozen*/
+/data/reviews/**/revised-frozen/
+/data/reviews/**/originals/
+/data/reviews/**/company-pages-before/
+/data/reviews/**/drafts/
+/data/reviews/**/draft-*
+/data/reviews/**/*-draft.*
+/data/reviews/**/stage*-request.json
+/data/reviews/**/stage*-response.json
+/data/reviews/**/*-revision-response.json
+/data/reviews/**/input.json
+/data/reviews/**/status*.json
+/data/reviews/**/*-timing.json
+/data/reviews/process-audit-*/
+
+# 自动化运行快照；作为正式结论依据的必要快照归档到 data/research/
+/data/api_usage/
+/data/screens/
+/data/forecast_scan/
+/data/tmp_*/
+/scripts/_ai_bubble_scan/
+/scripts/_weekly_scan/
+/scripts/_batch*_staging/
+/scripts/_rewrite_staging/
+/scripts/_management_archive_cache/
+/scripts/broken_links_report.json
+/scripts/broken_links_report.txt
+/scripts/stock_link_report.txt
+
+# 编辑器临时文件与本地状态
+/.obsidian/workspace-mobile.json
+*.swp
+*.swo
+~$*
+
+# 历史任务散落的重复稿、冻结副本与启动流水
+/data/reviews/**/frozen-author-draft-*.md
+/data/reviews/**/repair-*-snapshot/
+/data/reviews/**/revised-deep.md
+/data/reviews/**/revised-management.md
+/data/reviews/**/revised-valuation.md
+/data/reviews/**/*-prior-input.json
+/data/reviews/**/usage-start.json
+/data/reviews/**/usage-audit*.json
+/data/reviews/**/final/author-v1-*
+/data/reviews/**/final/author-v2-*
+/data/reviews/**/final/author-v3-manifest.md
+/data/reviews/**/final/author-v3-tables.md
+
+# 装配输出可从source和底稿再生成，最终正式报告与final清单仍保留
+/data/reviews/**/build-v*/
+# 名称含final的构建副本也不等于发布依据；正式验收包只放final/release-*/。
+/data/reviews/**/build-final/
+/data/reviews/**/schema-replay/
+# 工具前向测试的可再生输入/输出；验收摘要写入docs，不作为研究证据归档。
+/data/reviews/*forward-test*/
+/data/reviews/**/score-rules.md
+/data/reviews/**/valuation-rules.md
+# 降耗实测工作副本；每轮final保留失败/成功评价、冻结输入和两路审核快照。
+/data/reviews/triplet-token-cycle-*/round-*/writer/
+/data/reviews/triplet-token-cycle-*/round-*/evidence/
+/data/reviews/triplet-token-cycle-*/round-*/numeric/
+/data/reviews/triplet-token-cycle-*/round-*/external/
+/data/reviews/triplet-token-cycle-*/round-*/repair-sol/
+/data/reviews/triplet-token-cycle-*/round-*/rebuilt-sol/
+/data/reviews/**/source-views/
+
+# 终局验收快照是复核依据，嵌套原路径也不能被工作副本规则误排除。
+!/data/reviews/**/final/inputs/**
+!/data/reviews/**/final-terminal/inputs/**
+
+# 外部评审上传包为源码与验收记录副本，复盘正文仍保存在docs。
+/exports/three-report-review-*/
+
+# 研究目录中的打包副本及阶段计量检查点；终局审计仍保留。
+/data/reviews/*.zip
+/data/reviews/**/runtime-checkpoint-*.json
+/data/reviews/**/runtime-first-over-target.json
+/data/reviews/**/runtime-score-freeze.json
+
+# 离线审核对照的原件文本视图可由已归档原件重建；只保留终局审核结果。
+/data/reviews/joint-review-ab-*/inputs/original-*.txt
+/data/reviews/joint-review-ab-*/outputs/
+/data/reviews/**/budget-state.json
+/data/reviews/**/budget-state.json.lock
+/data/reviews/**/budget-state.json.tmp
+
+# 已归档最小失败输入的茅台接口试验工作稿，规范化快照和final原始输入继续保留。
+/data/reviews/maotai-triplet-validation-2026-09-27/author/
+# 闭卷估值基准是唯一复现输入，不是模型请求缓存。
+!/data/reviews/valuation-dependency-validation-*/input.json
+
+# 2026-10-25 公开同步边界；优先于上方历史研究归档规则。
+# 原件、转换稿、过程证据、私人资料仅在本机保留，不因忽略而删除。
+/财报/
+/Clippings/
+/bili/
+/99-个人观察/
+/02-主题/周度监控/
+**/*portfolio*
+**/*持仓周报*
+**/*调仓方案*
+# data 使用明确的公开配置白名单，避免将证据、账户衍生数据或缓存误公开。
+/data/*
+!/data/WATCHLIST_RULES.md
+!/data/WATCHLIST_SCHEMA.md
+!/data/watchlist_meta.json
+!/data/watchlist_core.json
+!/data/watchlist_growth.json
+!/data/watchlist_strategic.json
+!/data/watchlist_index.json
+!/data/watchlist_out_of_scope.json
+!/data/classification/
+/data/classification/*
+!/data/classification/news_rules.json
+!/data/sources/
+/data/sources/*
+!/data/sources/company_sources.json
+!/data/sources/industry_sources.json
+# 工具状态及可再生输出；保留源码、测试、角色配置与规则。
+/.obsidian/
+/.claude/settings*.json
+/.codex/auth.json
+/.codex/config.toml
+/.codex/sessions/
+/.codex/history.jsonl
+/evals/reports/
+/popmart-ip-monitor/data/
+/temp_*
+/yumc_10k_*.htm
+# 原始文档与打包副本不进入公开同步；网站 public/*.html 不受影响。
+*.pdf
+*.zip
+*.7z
+*.rar
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.sqlite3
+*.db
+**/credentials.json
+**/credentials-*.json
+**/service-account*.json
+**/id_rsa
+**/id_ed25519
+
+# 审计确认含个人资产/持仓信息或私人数据源定位的历史文件，仅停止跟踪。
+/02-主题/周度复盘/
+/估值分析/三花智控 估值分析 2026-07-19.md
+/估值分析/三花智控 估值分析 2026-08-26.md
+/data/watchlist_index.json
+/scripts/weekly_watchlist_scan.py
+/skills/watchlist-rebalance/
+/skills/weekly-satellite-review/
+/skills/portfolio-weekly-monitor/
+# 可从源码重建的二进制技能包，保留源目录。
+/howard-marks-skill.skill
+/stock-prebuy-review.skill
+
+# 本地工具运行状态与可再生开发缓存；保留角色配置及源码。
+/.codex/*.lock
+/.codex/log/
+/.codex/tmp/
+/.codex/shell_snapshots/
+/.claude/projects/
+/.claude/session-env/
+node_modules/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.db-wal
+*.db-shm
+
+# 本机单次额度授权适配器，含私人任务定位，不参与公开同步。
+/scripts/oneoff_quota.py
