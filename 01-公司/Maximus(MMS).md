@@ -7,42 +7,54 @@ aliases: [Maximus, MMS]
 公司质量评分: 74
 管理层评分: 77
 建议档位: growth
-最后更新日期: 2026-08-06
+最后更新日期: 2026-11-23
+关注级别: NONE
+watchlistLevel: NONE
+cScore: 73.5
+mScore: 74
+totalScore: 147.5
+targetPrice: null
+valuationCertainty: null
+buyPrice: null
+深度分析: "[[深度分析/Maximus 深度分析 74 2026-11-23]]"
+管理层档案: "[[管理层档案/Maximus 管理层档案 74 2026-11-23]]"
+更新日期: 2026-11-23
+下一财报日: null
+下一财报类型: null
 ---
 
 # Maximus（MMS）
 
-> 政府健康、福利和临床项目的大型运营承包商。履约壁垒和规模形成中等护城河，但客户议价权极强、合同经济性可被快速调整。Q3 Federal利润率18.6%创新高，但联邦合同临时修改导致全年EPS/FCF指引下调。
+Maximus（MMS.US），NYSE普通股，价格单位USD/普通股。本轮纳入FY2026，期末2026-09-30，正式披露2026-11-19。
 
-## 三件套结论
+## 当前结论
 
-- 公司质量：**74/100**（↓2，D/E/F扣分+算术修正）。
-- 管理层：**77/100**（维持）。
-- 合理价值：**74美元**；纪律性买入价**56.5美元**。
-- 估值确定性：**0.60**。
-- 最大仓位：**2%**。
-- 当前参考价：63.15美元（2026-08-06收盘）。
-- 研究含义：较合理价低约15%，但距买入线仍差11%；维持B_GROWTH。
+公司原始73.5（显示74）、管理层原始74（显示74），合计原始147.5（显示148）。单项虽达70，但原始合计低于全部档位的最低150，依既有规则NONE / reject / closed_with_uncertainty，评分退出，未开展正式估值。显示舍入不改变原始分门槛。
 
-## 三件套研究档案
+本轮仅完成评分与低分退出的独立验收，不称完成三件套或正式定价。目标价、估值确定性、机械买价、价格分区均为null，null不表示价值为零。旧报告及旧价格保留为历史观点，已撤回当前有效性。
 
-- [[深度分析/Maximus 深度分析 74 2026-08-06]]
-- [[管理层档案/Maximus 管理层档案 77 2026-07-17]]
-- [[估值分析/Maximus 估值分析 2026-08-06]]
+## 参数变化
 
-## Q3 FY2026关键更新（2026-08-06 8-K）
+- 公司：74→73.5。Rebuilt current 25-item discrete scoring; D2 cap, capex split rule and updated financial/operating evidence. Display rounds to74.
+- 管理层：77→74。Strategy12->11, crisis8->7, forecast communication4->3; other dimensions unchanged.
+- 合理价值：74 USD→null。Quality combined gate fails; formal pricing stopped, not zero valuation.
+- 确定性：0.6→null。No current approved fair value to attach certainty; not reduced certainty to mask missing inputs.
 
-- Q3收入$12.8亿（-5.2%，主要来自已知临时项目高基数），Adjusted EPS $2.22，Federal利润率18.6%创新高。
-- FY2026 Adj. EPS指引下调至$7.90-8.20，主因联邦合同客户驱动修改（7/1-12/31/2026）。
-- FCF指引下调至$4.25-4.75亿。Q3回购$5040万（75万股，均价~$67）。
-- Q3经营现金流流出$1.25亿，DSO升至98天；现金$5700万，债务$16.5亿，净杠杆2.0x。
+## 行情与资格
 
-## 关键监控
+同一证券报价62.79 USD/普通股，供应商更新时间2026-11-20T16:00:02-05:00（America/New_York，UTC-0500），抓取2026-11-23T04:28:27.324694+00:00。休市，最近正常交易时段收盘；公开延迟数据，非实时保证，不使用盘后价。供应商更新时间不是逐笔成交时间，延迟分类未明确，不保证实时。[行情来源](https://query1.finance.yahoo.com/v8/finance/chart/MMS?range=1d&interval=1m)。
 
-1. 联邦合同修改2027年1月后是否如期结束。
-2. Q4 DSO能否降至70天以下、全年FCF是否达到$425M+。
-3. Federal利润率正常化中枢（18.6%是峰值，基准采用~16%）。
-4. U.S. Services政策新增工作、海外盈亏平衡持续性。
-5. 回购+借款在净杠杆目标内的平衡。
+现行B档要求两项原始分均至少70且合计至少150；A档两项至少76且合计至少160。机械公式target_price×(0.68+0.14×valuation_certainty)须有有效估值及质量资格，本轮无有效输入，不计算买入价，不据股价判为可建仓。
 
+重评条件：现金回收正常化、海外利润持续、Agile回报与去杠杆得到验证，或法律责任澄清后，先重新核验受影响评分，再判断是否恢复定价。
 
+## 已验收研究与证据
+
+- [[深度分析/Maximus 深度分析 74 2026-11-23|公司评分与退出研究]]
+- [[管理层档案/Maximus 管理层档案 74 2026-11-23|管理层评分与快速卡]]
+- [官方财报](https://www.sec.gov/Archives/edgar/data/1032220/000103222026000056/mms-20260930.htm)；[独立验收](../data/reviews/mms-simple-2026-11-23/final/review-acceptance.json)
+- 历史报告：[[深度分析/Maximus 深度分析 74 2026-08-06|历史版本]]；[[管理层档案/Maximus 管理层档案 77 2026-07-17|历史版本]]；[[估值分析/Maximus 估值分析 2026-08-06|历史版本]]
+
+一作者、一独立审核者，集中修正0次。停止估值说明及计算/原件随验收包保留，不另发布新的定价报告。
+
+[[00-首页/低分公司登记]] · [[00-首页/公司索引]]

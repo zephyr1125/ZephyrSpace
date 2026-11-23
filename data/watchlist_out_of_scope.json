@@ -1,7 +1,7 @@
 {
   "version": 25,
   "watchlistLevel": "NONE",
-  "updated_at": "2026-11-14",
+  "updated_at": "2026-11-23",
   "entries": [
     {
       "name": "GitLab",
@@ -937,6 +937,46 @@
       "strategicCoreType": null,
       "lastFundamentalReviewDate": "2026-11-14",
       "lastRedFlagReviewDate": "2026-11-14"
+    },
+    {
+      "name": "Intuit",
+      "code": "INTU.US",
+      "board": "纳",
+      "cScore": 82.5,
+      "mScore": 69,
+      "target_price": null,
+      "valuation_certainty": null,
+      "dv_ttm": null,
+      "next_earnings_date": null,
+      "next_earnings_type": null,
+      "lastEarningsIncorporated": "Q1 FY2027",
+      "cycle_is_cyclical": false,
+      "cycle_position": null,
+      "watchlistLevel": "NONE",
+      "trackingStatus": "WATCHING",
+      "strategicCoreType": null,
+      "lastFundamentalReviewDate": "2026-11-23",
+      "lastRedFlagReviewDate": "2026-11-23"
+    },
+    {
+      "name": "Maximus",
+      "code": "MMS.US",
+      "board": "纽",
+      "cScore": 73.5,
+      "mScore": 74,
+      "target_price": null,
+      "valuation_certainty": null,
+      "dv_ttm": null,
+      "next_earnings_date": null,
+      "next_earnings_type": null,
+      "lastEarningsIncorporated": "FY2026",
+      "cycle_is_cyclical": false,
+      "cycle_position": null,
+      "watchlistLevel": "NONE",
+      "trackingStatus": "WATCHING",
+      "strategicCoreType": null,
+      "lastFundamentalReviewDate": "2026-11-23",
+      "lastRedFlagReviewDate": "2026-11-23"
     }
   ],
   "valuation_certainty_scale": "0.00-1.00; measures target-price reliability, not company quality",

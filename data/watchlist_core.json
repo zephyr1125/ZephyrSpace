@@ -1,7 +1,7 @@
 {
   "version": 30,
   "watchlistLevel": "A_CORE",
-  "updated_at": "2026-11-14",
+  "updated_at": "2026-11-23",
   "entries": [
     {
       "name": "宁德时代",
@@ -362,26 +362,6 @@
       "strategicCoreType": null,
       "lastFundamentalReviewDate": "2026-10-21",
       "lastRedFlagReviewDate": "2026-10-21"
-    },
-    {
-      "name": "NVIDIA",
-      "code": "NVDA.US",
-      "board": "纳",
-      "cScore": 90,
-      "mScore": 84,
-      "target_price": 245,
-      "valuation_certainty": 0.58,
-      "dv_ttm": 0.51,
-      "next_earnings_date": null,
-      "next_earnings_type": null,
-      "lastEarningsIncorporated": "Q2 FY2027",
-      "cycle_is_cyclical": false,
-      "cycle_position": null,
-      "watchlistLevel": "A_CORE",
-      "trackingStatus": "WATCHING",
-      "strategicCoreType": null,
-      "lastFundamentalReviewDate": "2026-08-27",
-      "lastRedFlagReviewDate": "2026-08-27"
     },
     {
       "name": "Netflix",
@@ -747,21 +727,21 @@
       "name": "腾讯控股",
       "code": "00700.HK",
       "board": "港",
-      "cScore": 84,
-      "mScore": 87,
-      "target_price": 535,
-      "valuation_certainty": 0.7,
-      "dv_ttm": null,
+      "cScore": 84.5,
+      "mScore": 81,
+      "target_price": 448.02,
+      "valuation_certainty": 0.6,
+      "dv_ttm": 1.5774,
       "next_earnings_date": null,
-      "next_earnings_type": "Q3 2026季报",
-      "lastEarningsIncorporated": "2026H1",
+      "next_earnings_type": "FY2026年报",
+      "lastEarningsIncorporated": "2026Q3",
       "cycle_is_cyclical": false,
       "cycle_position": null,
       "watchlistLevel": "A_CORE",
       "trackingStatus": "WATCHING",
       "strategicCoreType": null,
-      "lastFundamentalReviewDate": "2026-08-13",
-      "lastRedFlagReviewDate": null
+      "lastFundamentalReviewDate": "2026-11-23",
+      "lastRedFlagReviewDate": "2026-11-23"
     },
     {
       "name": "贵州茅台",
