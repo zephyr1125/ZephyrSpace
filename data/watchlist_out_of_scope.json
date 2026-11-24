@@ -1,7 +1,7 @@
 {
   "version": 25,
   "watchlistLevel": "NONE",
-  "updated_at": "2026-11-23",
+  "updated_at": "2026-11-24",
   "entries": [
     {
       "name": "GitLab",
@@ -977,6 +977,26 @@
       "strategicCoreType": null,
       "lastFundamentalReviewDate": "2026-11-23",
       "lastRedFlagReviewDate": "2026-11-23"
+    },
+    {
+      "name": "阿里巴巴",
+      "code": "09988.HK",
+      "board": "港",
+      "cScore": 72.5,
+      "mScore": 74,
+      "target_price": null,
+      "valuation_certainty": null,
+      "dv_ttm": 0.91,
+      "next_earnings_date": null,
+      "next_earnings_type": null,
+      "lastEarningsIncorporated": "Q2 FY2027",
+      "cycle_is_cyclical": false,
+      "cycle_position": null,
+      "watchlistLevel": "NONE",
+      "trackingStatus": "WATCHING",
+      "strategicCoreType": null,
+      "lastFundamentalReviewDate": "2026-11-24",
+      "lastRedFlagReviewDate": "2026-11-24"
     }
   ],
   "valuation_certainty_scale": "0.00-1.00; measures target-price reliability, not company quality",
