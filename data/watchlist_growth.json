@@ -1,5 +1,5 @@
 {
-  "version": 60,
+  "version": 61,
   "watchlistLevel": "B_GROWTH",
   "updated_at": "2026-12-25",
   "entries": [
@@ -2122,6 +2122,26 @@
       "strategicCoreType": null,
       "lastFundamentalReviewDate": "2026-12-04",
       "lastRedFlagReviewDate": "2026-12-04"
+    },
+    {
+      "name": "Donaldson",
+      "code": "DCI.US",
+      "board": "纽",
+      "cScore": 81,
+      "mScore": 78,
+      "target_price": 80.35587048828103,
+      "valuation_certainty": 0.65,
+      "dv_ttm": null,
+      "next_earnings_date": null,
+      "next_earnings_type": null,
+      "lastEarningsIncorporated": "Q1 FY2027",
+      "cycle_is_cyclical": true,
+      "cycle_position": null,
+      "watchlistLevel": "B_GROWTH",
+      "trackingStatus": "WATCHING",
+      "strategicCoreType": null,
+      "lastFundamentalReviewDate": "2026-12-25",
+      "lastRedFlagReviewDate": "2026-12-25"
     }
   ],
   "valuation_certainty_scale": "0.00-1.00; measures target-price reliability, not company quality",

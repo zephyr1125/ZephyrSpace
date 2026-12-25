@@ -1,7 +1,7 @@
 {
-  "version": 30,
+  "version": 31,
   "watchlistLevel": "A_CORE",
-  "updated_at": "2026-11-25",
+  "updated_at": "2026-12-25",
   "entries": [
     {
       "name": "宁德时代",
@@ -182,26 +182,6 @@
       "strategicCoreType": null,
       "lastFundamentalReviewDate": "2026-10-24",
       "lastRedFlagReviewDate": "2026-10-24"
-    },
-    {
-      "name": "Donaldson",
-      "code": "DCI.US",
-      "board": "纽",
-      "cScore": 83,
-      "mScore": 79,
-      "target_price": 96,
-      "valuation_certainty": 0.7,
-      "dv_ttm": null,
-      "next_earnings_date": null,
-      "next_earnings_type": null,
-      "lastEarningsIncorporated": "FY2026",
-      "cycle_is_cyclical": true,
-      "cycle_position": null,
-      "watchlistLevel": "A_CORE",
-      "trackingStatus": "WATCHING",
-      "strategicCoreType": null,
-      "lastFundamentalReviewDate": "2026-08-27",
-      "lastRedFlagReviewDate": "2026-08-27"
     },
     {
       "name": "EMCOR Group",
