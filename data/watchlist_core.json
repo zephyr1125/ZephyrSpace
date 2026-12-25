@@ -1,17 +1,17 @@
 {
   "version": 30,
   "watchlistLevel": "A_CORE",
-  "updated_at": "2026-11-23",
+  "updated_at": "2026-11-25",
   "entries": [
     {
       "name": "宁德时代",
       "code": "300750.SZ",
       "board": "创",
-      "cScore": 81.5,
+      "cScore": 83.5,
       "mScore": 82,
-      "target_price": 265.24903537123,
+      "target_price": 266.11437490196244,
       "valuation_certainty": 0.58,
-      "dv_ttm": 3.6717858709960507,
+      "dv_ttm": 4.014969772574609,
       "next_earnings_date": null,
       "next_earnings_type": null,
       "lastEarningsIncorporated": "2026Q3",
@@ -20,8 +20,8 @@
       "watchlistLevel": "A_CORE",
       "trackingStatus": "WATCHING",
       "strategicCoreType": null,
-      "lastFundamentalReviewDate": "2026-10-21",
-      "lastRedFlagReviewDate": "2026-10-21"
+      "lastFundamentalReviewDate": "2026-11-25",
+      "lastRedFlagReviewDate": "2026-11-25"
     },
     {
       "name": "澜起科技",
@@ -109,19 +109,19 @@
       "board": "纽",
       "cScore": 81.5,
       "mScore": 80,
-      "target_price": 134.42183066076717,
+      "target_price": 132.36156126290058,
       "valuation_certainty": 0.58,
       "dv_ttm": null,
-      "next_earnings_date": null,
-      "next_earnings_type": null,
+      "next_earnings_date": "2027-02-09",
+      "next_earnings_type": "年报",
       "lastEarningsIncorporated": "2026Q3",
       "cycle_is_cyclical": false,
       "cycle_position": null,
       "watchlistLevel": "A_CORE",
       "trackingStatus": "WATCHING",
       "strategicCoreType": null,
-      "lastFundamentalReviewDate": "2026-11-12",
-      "lastRedFlagReviewDate": "2026-11-12"
+      "lastFundamentalReviewDate": "2026-12-04",
+      "lastRedFlagReviewDate": "2026-12-04"
     },
     {
       "name": "Broadridge",
@@ -1031,7 +1031,7 @@
       "mScore": 83,
       "target_price": 100.72395682193607,
       "valuation_certainty": 0.62,
-      "dv_ttm": 2.171,
+      "dv_ttm": 2.032,
       "next_earnings_date": null,
       "next_earnings_type": null,
       "lastEarningsIncorporated": "2026Q3",
@@ -1040,8 +1040,8 @@
       "watchlistLevel": "A_CORE",
       "trackingStatus": "WATCHING",
       "strategicCoreType": null,
-      "lastFundamentalReviewDate": "2026-11-12",
-      "lastRedFlagReviewDate": "2026-11-12"
+      "lastFundamentalReviewDate": "2026-12-03",
+      "lastRedFlagReviewDate": "2026-12-03"
     },
     {
       "name": "农夫山泉",
