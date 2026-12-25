@@ -1,7 +1,7 @@
 {
-  "version": 59,
+  "version": 60,
   "watchlistLevel": "B_GROWTH",
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-25",
   "entries": [
     {
       "name": "SAP",
@@ -407,21 +407,21 @@
       "name": "携程",
       "code": "TCOM.US",
       "board": "纳",
-      "cScore": 77.5,
+      "cScore": 79.5,
       "mScore": 74,
-      "target_price": 37.8654283875431,
-      "valuation_certainty": 0.48,
-      "dv_ttm": 0.71,
+      "target_price": 37.811446264515006,
+      "valuation_certainty": 0.46,
+      "dv_ttm": null,
       "next_earnings_date": null,
       "next_earnings_type": null,
-      "lastEarningsIncorporated": "2026Q2",
+      "lastEarningsIncorporated": "2026Q3",
       "cycle_is_cyclical": true,
       "cycle_position": null,
       "watchlistLevel": "B_GROWTH",
       "trackingStatus": "WATCHING",
       "strategicCoreType": null,
-      "lastFundamentalReviewDate": "2026-10-09",
-      "lastRedFlagReviewDate": "2026-10-09"
+      "lastFundamentalReviewDate": "2026-12-25",
+      "lastRedFlagReviewDate": "2026-12-25"
     },
     {
       "name": "中际旭创",
