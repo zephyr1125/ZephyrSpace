@@ -7,7 +7,7 @@ description: 建立、更新或修复A股、港股、美股公司的完整三件
 
 所有模式先评分后估值；任一原始评分<70，按`docs/three-report-closeout.md`的“单项低分强制退出”核验、停止后续估值并低分登记，退出优先于完整三报告要求。
 
-仓库 `skills/company-triplet/` 是唯一可编辑入口；安装目录仅为联接。启动前运行 `scripts/manage_research_skill_entry.ps1 -Mode Check`；失败先修入口，部署说明见 `docs/research-skill-single-source.md`。
+仓库 `skills/company-triplet/` 是唯一可编辑入口；安装目录仅为链接。启动前在仓库根目录按平台检查：Windows 运行 `scripts/manage_research_skill_entry.ps1 -Mode Check`，Linux 运行 `python3 scripts/manage_research_skill_entry.py Check`；失败先修入口，部署说明见 `docs/research-skill-single-source.md`。
 
 先识别明确口令：用户说“三件套简化分析XXX”（公司名或代码前可有空格、冒号）时，按 `docs/three-report-simple-routing.md` 执行；这是简化流程的完整研究，不是摘要版，不加载普通流程的双审调度。
 

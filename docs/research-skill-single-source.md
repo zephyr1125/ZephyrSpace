@@ -28,7 +28,20 @@
 
 PreBuy来源附录也存在仓库比安装版更完整的差异；由于PreBuy已退役，保留仓库历史源码及目录外原副本，不重新启用该附录作为新流程入口。其市场风险覆盖由公司页收尾规范承接。
 
-## 安装与检查
+## Linux 项目入口
+
+在独立的 Linux 检出目录使用 Python 3.9+，文件系统须支持符号链接。每次新检出在仓库根目录执行：
+
+```sh
+python3 scripts/manage_research_skill_entry.py Install
+python3 scripts/manage_research_skill_entry.py Check
+```
+
+Install 仅在缺失时创建 `.agents/skills/company-triplet -> ../../skills/company-triplet`，不覆盖、搬迁或复制。此链接由 Git 忽略，不与 Windows 共用已安装的工作树。Check 只读，检查源文件、清单附件、链接及项目、用户和系统技能目录的旧入口或重复入口。失败时先查明冲突，勿跳过检查。内容指纹另由 `verify-migration` 校验。
+
+从仓库根目录新开 Codex 会话（本云端为 `/workspace/ZephyrSpace`），在原生技能列表确认只有一个 `company-triplet`，显式选择它仅执行上述 Check。父目录 `/workspace` 的列表不能证明项目发现情况。安装检查通过只证明磁盘布局正确。
+
+## Windows 安装与检查
 
 ```powershell
 # 已审查差异后执行，旧普通目录移到发现范围外备份。

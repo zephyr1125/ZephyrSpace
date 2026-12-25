@@ -290,3 +290,6 @@ htmlcov/
 
 # 本机单次额度授权适配器，含私人任务定位，不参与公开同步。
 /scripts/oneoff_quota.py
+
+# Linux 按检出目录安装的研究入口，Windows 沿用用户级目录联接。
+/.agents/skills/company-triplet
