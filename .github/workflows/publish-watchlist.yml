@@ -1,0 +1,82 @@
+name: Publish Finance watchlist
+on:
+  push:
+    branches: [integration/cloud-20261225]
+    paths:
+      - 'data/watchlist_*.json'
+      - '.github/workflows/publish-watchlist.yml'
+      - 'scripts/validate_watchlist.py'
+
+permissions:
+  contents: write
+concurrency:
+  group: publish-finance-watchlist
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: integration/cloud-20261225
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/watchlist_*.json
+            /scripts/validate_watchlist.py
+      - name: Validate the five source files
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts.validate_watchlist import validate_entry
+
+          def load(name):
+              return json.loads(Path(f'data/watchlist_{name}.json').read_text(encoding='utf-8'))
+
+          meta = load('meta')
+          if not isinstance(meta.get('schema_version'), int) or not meta.get('required_fields'):
+              raise ValueError('Invalid watchlist metadata')
+          seen = set()
+          for name, tier in [('strategic', 'S_STRATEGIC'), ('core', 'A_CORE'),
+                             ('growth', 'B_GROWTH'), ('out_of_scope', 'NONE')]:
+              data = load(name)
+              if data['watchlistLevel'] != tier or not isinstance(data['entries'], list):
+                  raise ValueError(name)
+              for i, entry in enumerate(data['entries'], 1):
+                  code = entry['code']
+                  if not code or code in seen or entry['watchlistLevel'] != tier:
+                      raise ValueError(f'{name}: invalid or duplicate entry {code}')
+                  seen.add(code)
+                  errors, warnings = validate_entry(entry, i, tier)
+                  for error in errors:
+                      if not error.strip().startswith('[日期过期]'):
+                          raise ValueError(f'{code}: {error}')
+                      warnings.append(error)
+                  for warning in warnings:
+                      print(f'::warning::{code}: {warning}')
+          PY
+      - name: Publish an atomic snapshot with only the five tracked blobs
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_sha=$(git rev-parse HEAD)
+          export GIT_INDEX_FILE="$RUNNER_TEMP/watchlist-index"
+          git read-tree --empty
+          git ls-tree -r HEAD -- data/watchlist_{meta,strategic,core,growth,out_of_scope}.json | git update-index --index-info
+          test "$(git ls-files | wc -l)" -eq 5
+          tree=$(git write-tree)
+          parents=()
+          if git ls-remote --heads origin refs/heads/watchlist | grep -q .; then
+            git fetch --depth=1 origin refs/heads/watchlist
+            if [[ $(git rev-parse 'FETCH_HEAD^{tree}') == "$tree" ]]; then
+              echo "Already published"
+              exit 0
+            fi
+            parents=(-p FETCH_HEAD)
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          commit=$(git commit-tree "$tree" "${parents[@]}" -m "Publish watchlist from $source_sha")
+          git push origin "$commit:refs/heads/watchlist"
