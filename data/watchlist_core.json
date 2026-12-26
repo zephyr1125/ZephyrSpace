@@ -1,7 +1,7 @@
 {
-  "version": 31,
+  "version": 32,
   "watchlistLevel": "A_CORE",
-  "updated_at": "2026-12-25",
+  "updated_at": "2026-12-26",
   "entries": [
     {
       "name": "宁德时代",
@@ -1047,21 +1047,21 @@
       "name": "Cintas(CTAS)",
       "code": "CTAS.US",
       "board": "纳",
-      "cScore": 86,
-      "mScore": 83,
-      "target_price": 132.25,
-      "valuation_certainty": 0.65,
-      "dv_ttm": 0.8751,
+      "cScore": 85,
+      "mScore": 82,
+      "target_price": 136.38,
+      "valuation_certainty": 0.60,
+      "dv_ttm": null,
       "next_earnings_date": null,
       "next_earnings_type": null,
-      "lastEarningsIncorporated": "Q1 FY2027",
+      "lastEarningsIncorporated": "Q2 FY2027",
       "cycle_is_cyclical": false,
       "cycle_position": null,
       "watchlistLevel": "A_CORE",
       "trackingStatus": "WATCHING",
       "strategicCoreType": null,
-      "lastFundamentalReviewDate": "2026-10-17",
-      "lastRedFlagReviewDate": "2026-10-17"
+      "lastFundamentalReviewDate": "2026-12-26",
+      "lastRedFlagReviewDate": "2026-12-26"
     },
     {
       "name": "艾德生物",
