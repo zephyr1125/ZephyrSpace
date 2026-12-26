@@ -1,7 +1,7 @@
 {
-  "version": 61,
+  "version": 62,
   "watchlistLevel": "B_GROWTH",
-  "updated_at": "2026-12-25",
+  "updated_at": "2026-12-26",
   "entries": [
     {
       "name": "SAP",
@@ -2142,6 +2142,26 @@
       "strategicCoreType": null,
       "lastFundamentalReviewDate": "2026-12-25",
       "lastRedFlagReviewDate": "2026-12-25"
+    },
+    {
+      "name": "Adobe",
+      "code": "ADBE.US",
+      "board": "纳",
+      "cScore": 78.5,
+      "mScore": 77,
+      "target_price": 257,
+      "valuation_certainty": 0.60,
+      "dv_ttm": null,
+      "next_earnings_date": null,
+      "next_earnings_type": null,
+      "lastEarningsIncorporated": "FY2026",
+      "cycle_is_cyclical": false,
+      "cycle_position": null,
+      "watchlistLevel": "B_GROWTH",
+      "trackingStatus": "WATCHING",
+      "strategicCoreType": null,
+      "lastFundamentalReviewDate": "2026-12-26",
+      "lastRedFlagReviewDate": "2026-12-26"
     }
   ],
   "valuation_certainty_scale": "0.00-1.00; measures target-price reliability, not company quality",
