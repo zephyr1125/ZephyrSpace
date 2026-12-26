@@ -1,5 +1,5 @@
 {
-  "version": 36,
+  "version": 37,
   "watchlistLevel": "A_CORE",
   "updated_at": "2026-12-26",
   "entries": [
@@ -62,26 +62,6 @@
       "strategicCoreType": null,
       "lastFundamentalReviewDate": "2026-12-26",
       "lastRedFlagReviewDate": "2026-12-26"
-    },
-    {
-      "name": "Adobe",
-      "code": "ADBE.US",
-      "board": "纳",
-      "cScore": 81,
-      "mScore": 79,
-      "target_price": 286,
-      "valuation_certainty": 0.68,
-      "dv_ttm": null,
-      "next_earnings_date": null,
-      "next_earnings_type": null,
-      "lastEarningsIncorporated": "Q3 FY2026",
-      "cycle_is_cyclical": false,
-      "cycle_position": null,
-      "watchlistLevel": "A_CORE",
-      "trackingStatus": "WATCHING",
-      "strategicCoreType": null,
-      "lastFundamentalReviewDate": "2026-09-11",
-      "lastRedFlagReviewDate": "2026-09-11"
     },
     {
       "name": "ASML",
