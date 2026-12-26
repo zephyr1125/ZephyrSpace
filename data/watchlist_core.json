@@ -1,5 +1,5 @@
 {
-  "version": 35,
+  "version": 36,
   "watchlistLevel": "A_CORE",
   "updated_at": "2026-12-26",
   "entries": [
@@ -987,21 +987,21 @@
       "name": "AutoZone",
       "code": "AZO.US",
       "board": "纽",
-      "cScore": 83,
-      "mScore": 81,
-      "target_price": 3150,
+      "cScore": 80,
+      "mScore": 80,
+      "target_price": 3240,
       "valuation_certainty": 0.58,
       "dv_ttm": null,
       "next_earnings_date": null,
       "next_earnings_type": null,
-      "lastEarningsIncorporated": "FY2026",
+      "lastEarningsIncorporated": "Q1 FY2027",
       "cycle_is_cyclical": false,
       "cycle_position": null,
       "watchlistLevel": "A_CORE",
       "trackingStatus": "WATCHING",
       "strategicCoreType": null,
-      "lastFundamentalReviewDate": "2026-10-07",
-      "lastRedFlagReviewDate": "2026-10-07"
+      "lastFundamentalReviewDate": "2026-12-26",
+      "lastRedFlagReviewDate": "2026-12-26"
     },
     {
       "name": "法拉电子",
