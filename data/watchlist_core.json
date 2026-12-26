@@ -1,5 +1,5 @@
 {
-  "version": 33,
+  "version": 34,
   "watchlistLevel": "A_CORE",
   "updated_at": "2026-12-26",
   "entries": [
@@ -287,21 +287,21 @@
       "name": "Micron",
       "code": "MU.US",
       "board": "纳",
-      "cScore": 84,
-      "mScore": 83,
-      "target_price": 642.3003328209702,
+      "cScore": 83.5,
+      "mScore": 84,
+      "target_price": 675.1665164525185,
       "valuation_certainty": 0.5,
       "dv_ttm": null,
       "next_earnings_date": null,
       "next_earnings_type": null,
-      "lastEarningsIncorporated": "FY2026",
+      "lastEarningsIncorporated": "Q1 FY2027",
       "cycle_is_cyclical": true,
       "cycle_position": "景气高峰",
       "watchlistLevel": "A_CORE",
       "trackingStatus": "WATCHING",
       "strategicCoreType": null,
-      "lastFundamentalReviewDate": "2026-10-06",
-      "lastRedFlagReviewDate": "2026-10-06"
+      "lastFundamentalReviewDate": "2026-12-26",
+      "lastRedFlagReviewDate": "2026-12-26"
     },
     {
       "name": "Moody's",
