@@ -183,7 +183,7 @@ def quota_gate(snapshot, now, *, mode="normal", extra_run=None):
 
     if mode not in {"normal", "pre-reset-extra"}:
         raise ValueError("未知额度模式")
-    if not isinstance(snapshot, dict) or not str(snapshot.get("source", "")).startswith("official account/rateLimits/read"):
+    if not isinstance(snapshot, dict) or snapshot.get("source") != "official account/rateLimits/read ordinary user":
         raise ValueError("需要本次官方account/rateLimits/read快照")
     age = (now - parse_time(snapshot["checked_at"])).total_seconds()
     if not 0 <= age <= 3600 or snapshot.get("ordinaryUsageAllowed") is not True:
@@ -228,7 +228,7 @@ def quota_gate(snapshot, now, *, mode="normal", extra_run=None):
 
 def extra_cycle(snapshot, now):
     """Parse official Unix seconds, never infer a weekly reset from a calendar."""
-    if not isinstance(snapshot, dict) or not str(snapshot.get("source", "")).startswith("official account/rateLimits/read"):
+    if not isinstance(snapshot, dict) or snapshot.get("source") != "official account/rateLimits/read ordinary user":
         raise ValueError("额外轮需要本次成功的官方额度读取")
     limits = snapshot.get("rateLimits", {})
     weekly = [x for x in [limits.get("primary"), limits.get("secondary")]
@@ -369,7 +369,14 @@ class Discovery:
             if code not in pool:
                 data["removed_from_pool"][code] = data["companies"].pop(code)
         for code, identity in pool.items():
-            if code not in data["companies"]:
+            if code in data["removed_from_pool"]:
+                data.setdefault("superseded", []).append(data["removed_from_pool"].pop(code))
+            current = data["companies"].get(code)
+            # 同日换档、改名或纳入期次变化时，不能给旧核验重新贴上新基线。
+            if current and any(current.get(k) != value for k, value in identity.items()):
+                data.setdefault("superseded", []).append(current)
+                current = None
+            if current is None:
                 data["companies"][code] = {**identity, "status": "unchecked", "checked_at": None,
                     "last_verified_at": previous.get(code, {}).get("last_verified_at"),
                     "previous_report": previous.get(code, {}).get("previous_report"),
@@ -398,13 +405,29 @@ class Discovery:
                 "unchecked_reason": "尚未取得本日官方核验证据",
                 "failed_attempts": {x["code"]: x["last_failed_attempt"]["failure"] for x in data["companies"].values() if x.get("last_failed_attempt")}}
 
+    def check_pool(self, data):
+        if load_pool(self.root)[1] != data["pool_sources"]:
+            raise RuntimeError("核验期间名单变化，重新核对基线")
+
     def save(self, data):
+        self.check_pool(data)
         data["coverage"] = self.coverage(data)
         atomic_json(self.path, data)
 
+    def require_queue(self):
+        if not self.queue_path.is_file():
+            raise ValueError("缺少真实更新队列，停止正式台账写入；不得创建空队列代替")
+        queue = read(self.queue_path)
+        if (not isinstance(queue, dict) or not isinstance(queue.get("entries"), list)
+                or not isinstance(queue.get("policy", {}), dict)
+                or not all(isinstance(entry, dict) for entry in queue["entries"])):
+            raise ValueError("更新队列格式错误，停止正式台账写入")
+
     def plan(self, quota):
         self.check_quota(quota)
+        self.require_queue()
         with run_lock(self.root):
+            self.require_queue()
             data = self.reconcile()
             self.save(data)
             self.enqueue(data)
@@ -487,7 +510,9 @@ class Discovery:
 
     def record(self, observations, quota):
         self.check_quota(quota)
+        self.require_queue()
         with run_lock(self.root):
+            self.require_queue()
             data = self.reconcile()
             if not isinstance(observations, list) or not observations:
                 raise ValueError("输入应为非空逐公司结果数组")
@@ -500,10 +525,19 @@ class Discovery:
                 seen.add(code)
                 self.validate_observation(observation, data["companies"][code])
                 old = data["companies"][code]
+                for prior in data.get("superseded", []):
+                    if (prior["code"] == code and prior.get("checked_at") and
+                            parse_time(observation["checked_at"]) <= parse_time(prior["checked_at"])):
+                        raise ValueError("同日基线已变，需重新核实披露")
                 if old.get("checked_at") and parse_time(observation["checked_at"]) < parse_time(old["checked_at"]):
                     raise ValueError("不能用较旧检查覆盖较新检查")
+            if all(obs in data["companies"][obs["code"]]["attempts"] for obs in observations):
+                # 历史中断后的漏入队由 plan 恢复，重复投递不刷新台账时间。
+                return {"manifest": str(self.path), "coverage": self.coverage(data), "queued_new_entries": []}
             for observation in observations:
                 item = data["companies"][observation["code"]]
+                if observation in item["attempts"]:
+                    continue
                 item["attempts"].append(copy.deepcopy(observation))
                 if item["status"] in SUCCESS and observation["status"] == "failed":
                     item["last_failed_attempt"] = copy.deepcopy(observation)
@@ -558,6 +592,7 @@ class Discovery:
         queue["next_action"] = "每日先全三有效池核验并留证（队列非空亦执行）；失败/未查如实报告，额度严格超过20%时持续按队列优先级逐家公司串行研究与验收，无每日数量上限。"
         if digest(self.queue_path) != queue_hash or (self.root / "data/reviews/earnings-update-active.lock.json").exists():
             raise RuntimeError("队列被其他进程修改或更新任务启动；当日台账已保存，重跑plan恢复去重入队")
+        self.check_pool(data)
         atomic_json(self.queue_path, queue)
         return additions
 
@@ -572,6 +607,7 @@ class Discovery:
             return {"candidate": None, "reason": "今日尚未建立全池核验计划"}
         data = self.reconcile()
         coverage = self.coverage(data)
+        self.require_queue()
         queue = read(self.queue_path)
         if (self.root / "data/reviews/earnings-update-active.lock.json").exists() or any(e.get("status") == "in_progress" for e in queue["entries"]):
             return {"candidate": None, "reason": "已有更新任务进行中", "coverage": coverage}

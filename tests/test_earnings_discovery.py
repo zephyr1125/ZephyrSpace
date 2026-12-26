@@ -45,6 +45,45 @@ class DiscoveryTests(unittest.TestCase):
     def failed(self, code):
         return {"code": code, "status": "failed", "checked_at": self.now.isoformat(), "failure": "官方请求失败（测试）"}
 
+    def test_missing_queue_leaves_no_manifest(self):
+        self.d.queue_path.unlink()
+        for operation in (lambda: self.d.plan(self.q), lambda: self.d.record([self.failed(self.codes[0])], self.q)):
+            with self.assertRaisesRegex(ValueError, "缺少真实"):
+                operation()
+            self.assertFalse(self.d.path.exists())
+            self.assertFalse(self.d.queue_path.exists())
+
+    def test_same_day_new_baseline_invalidates_success(self):
+        code = self.codes[0]
+        obs = self.observation(code, True)
+        self.d.record([obs], self.q)
+        path = self.root / "data" / m.POOL_FILES[0]
+        pool = m.read(path)
+        pool["entries"][0]["lastEarningsIncorporated"] = "2026Q2"
+        m.atomic_json(path, pool)
+        self.assertIn(code, self.d.status()["coverage"]["unchecked"])
+        self.assertIsNone(self.d.select(self.q)["candidate"])
+        self.d.plan(self.q)
+        self.assertEqual(m.read(self.d.path)["superseded"][0]["incorporated_period"], "2026Q1")
+        with self.assertRaises(ValueError):
+            self.d.record([obs], self.q)
+
+    def test_duplicate_delivery_no_timestamp_change(self):
+        obs = self.observation(self.codes[0], True)
+        self.d.record([obs], self.q)
+        paths = [self.d.path, self.d.queue_path]
+        before = [p.read_bytes() for p in paths]
+        later = m.Discovery(self.root, self.now + timedelta(minutes=1))
+        self.assertEqual(later.record([obs], self.q)["queued_new_entries"], [])
+        self.assertEqual(before, [p.read_bytes() for p in paths])
+
+    def test_hal_receipt_cannot_authorize_legacy_write(self):
+        before = self.d.queue_path.read_bytes()
+        with self.assertRaises(ValueError):
+            self.d.plan(dict(self.q, source="HAL"))
+        self.assertEqual(before, self.d.queue_path.read_bytes())
+        self.assertFalse(self.d.path.exists())
+
     def test_cn_report_titles_do_not_skip_short_quarter_names(self):
         for title, expected in [
             ("2026年三季度报告", ("2026Q3", "2026-09-30")),
