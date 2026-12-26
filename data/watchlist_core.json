@@ -1,5 +1,5 @@
 {
-  "version": 32,
+  "version": 33,
   "watchlistLevel": "A_CORE",
   "updated_at": "2026-12-26",
   "entries": [
@@ -47,21 +47,21 @@
       "name": "Costco",
       "code": "COST.US",
       "board": "纳",
-      "cScore": 85,
+      "cScore": 84.5,
       "mScore": 83,
-      "target_price": 564.81,
+      "target_price": 547.60,
       "valuation_certainty": 0.65,
-      "dv_ttm": 0.59,
+      "dv_ttm": 3.395,
       "next_earnings_date": null,
       "next_earnings_type": null,
-      "lastEarningsIncorporated": "FY2026",
+      "lastEarningsIncorporated": "Q1 FY2027",
       "cycle_is_cyclical": false,
       "cycle_position": null,
       "watchlistLevel": "A_CORE",
       "trackingStatus": "WATCHING",
       "strategicCoreType": null,
-      "lastFundamentalReviewDate": "2026-10-07",
-      "lastRedFlagReviewDate": "2026-10-07"
+      "lastFundamentalReviewDate": "2026-12-26",
+      "lastRedFlagReviewDate": "2026-12-26"
     },
     {
       "name": "Adobe",
