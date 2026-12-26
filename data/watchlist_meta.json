@@ -1,0 +1,84 @@
+{
+  "schema_version": 27,
+  "last_updated": "2026-08-23",
+  "AGENT_INSTRUCTION": "修改前必须阅读 data/WATCHLIST_RULES.md 和 data/WATCHLIST_SCHEMA.md；按 S_STRATEGIC、A_CORE、B_GROWTH、NONE 的最高满足等级写入对应文件。trackingStatus 的 HOLDING 状态由 Finance 核算表动态覆盖，不得仅凭静态配置推断持仓。",
+  "required_fields": [
+    "name: 公司简称，与 01-公司/ 页面标题一致",
+    "code: 带 .SH/.SZ/.HK/.US 后缀的标准股票代码",
+    "board: 沪/深/创/科/北/港/纽/纳",
+    "cScore: 公司深度分析评分，数字类型",
+    "mScore: 管理层评分，数字类型",
+    "target_price: 最新估值报告最终加权合理估值，正数；NONE在停止正式估值时为 null",
+    "valuation_certainty: 目标价可靠程度，0.00-1.00；NONE在停止正式估值时为 null；独立于 cScore 和 mScore",
+    "dv_ttm: 股息率 TTM，数字或 null",
+    "next_earnings_date: 下一期财报日期，YYYY-MM-DD 或 null",
+    "next_earnings_type: 下一期财报类型，字符串或 null",
+    "lastEarningsIncorporated: 已纳入三件套分析的最后一份财报（如 2026H1/2026Q1/2025FY/FY2026/Q3 FY2026），未知或 NONE 档可为 null/缺省",
+    "cycle_is_cyclical: 布尔值",
+    "cycle_position: 周期位置；非周期股或暂无结论时为 null",
+    "watchlistLevel: S_STRATEGIC/A_CORE/B_GROWTH/NONE",
+    "trackingStatus: WATCHING/ARCHIVED；HOLDING 由消费端根据真实持仓动态生成",
+    "strategicCoreType: S级使用 COMPOUNDER/DEFENSIVE/GROWTH/POLICY_INFRA/CYCLICAL_QUALITY，其他等级为 null",
+    "lastFundamentalReviewDate: 最近完整基本面复核日期，YYYY-MM-DD 或 null",
+    "lastRedFlagReviewDate: 最近治理、诉讼、审计和管理层红线复核日期，YYYY-MM-DD 或 null"
+  ],
+  "tier_definitions": {
+    "S_STRATEGIC": {
+      "label": "战略核心",
+      "description": "具备成为高确信度核心持仓的公司基础；评级不代表当前价格或仓位权限。",
+      "entry_criteria": [
+        "双评分合计不低于170，且两项均不低于82",
+        "valuation_certainty 不低于0.80",
+        "现金流质量和盈利稳定性通过",
+        "不存在重大治理、财务或投资逻辑证伪红线"
+      ],
+      "operation": "按 strategicCoreType 选择估值和监控框架；价格与仓位由独立模块决定。",
+      "review_policy": "红线复核超过90天提示待复核，超过180天标记资料过期。"
+    },
+    "A_CORE": {
+      "label": "核心关注",
+      "description": "买了就放的长期底仓。护城河足够深，价格合理时可主动建仓，无需等待特定催化剂。注意：档位由基本面质量决定，与当前股价无关；估值信息由 target_price 与 valuation_certainty 表达，不影响质量分档。",
+      "entry_criteria": [
+        "双评分合计不低于160，且两项均不低于76",
+        "护城河：行业垄断、品牌定价权、或不可复制资产（水电/核电/牌照）",
+        "盈利质量：净现比 > 90%，ROE > 15% 且过去3年持续稳定",
+        "成长要求：不需高增长，但不能出现结构性利润下滑",
+        "红旗：PreBuy 主要红旗 <= 2 条，且无结构性/治理类红旗"
+      ],
+      "operation": "参考最新估值报告与 target_price；具备足够安全边际时可主动建仓，基本面未受损时长期持有。",
+      "exit_to_growth": "护城河出现结构性损伤，或连续2年净现比<80%，或ROE持续跌至10%以下",
+      "exit_watchlist": "出现治理红旗（财务造假迹象、大规模利益输送）"
+    },
+    "B_GROWTH": {
+      "label": "成长关注",
+      "description": "高质量成长公司，护城河尚未达到垄断级别，或有关键成长节点仍待业绩验证。注意：档位由基本面质量决定，与当前股价无关；core 与 growth 的区别在于护城河深度和成长验证程度。",
+      "entry_criteria": [
+        "双评分合计不低于150，且两项均不低于70",
+        "基本面质量：净现比 > 80%，ROE > 15% 或处于上升趋势",
+        "成长逻辑：有清晰的中长期成长驱动力，且已有历史业绩印证方向正确",
+        "护城河：有可识别的差异化壁垒（技术/品牌/渠道/规模），不需垄断级别",
+        "红旗：PreBuy 主要红旗 <= 3 条，且均为可跟踪可验证类，无根本性治理问题"
+      ],
+      "operation": "参考最新估值报告与 target_price；在成长逻辑持续验证且具备安全边际时分批建仓，避免为未兑现预期支付过高溢价。",
+      "exit_to_core": "护城河进一步夯实至垄断级别，可升至 core",
+      "exit_watchlist": "基本面持续恶化超过2个季度，原有逻辑不再成立"
+    },
+    "NONE": {
+      "label": "未入池",
+      "description": "不满足最低关注分数门槛，但保留研究数据并与实际跟踪状态分离。",
+      "entry_criteria": [
+        "不满足S、A、B任一等级",
+        "或触发重大治理、财务异常、投资逻辑证伪红线"
+      ],
+      "operation": "不作为新增建仓候选；若仍持仓则继续跟踪并制定独立退出条件。"
+    }
+  },
+  "cycle_positions": [
+    "底部",
+    "复苏早期",
+    "复苏中期",
+    "景气高峰",
+    "收缩期",
+    "出清期"
+  ]
+}
