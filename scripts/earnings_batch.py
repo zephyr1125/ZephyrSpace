@@ -20,7 +20,7 @@ BATCH = "us-seven-20261226"
 SOURCE = "727824ac111ce729ced1dd1c5b46c54342d176b5"
 ARCHIVE_SHA = "5c9e0a108d97d0618bfcc20d3007e7da396ad17b188282112720a22bbf7e1601"
 DAY = "2026-12-26"
-BRANCH = "integration/cloud-20261225"
+BRANCH = "main"
 PAGES = {"COST.US": "Costco", "ADBE.US": "Adobe(ADBE)", "MU.US": "Micron(MU)",
          "SNPS.US": "Synopsys(SNPS)", "AZO.US": "AutoZone(AZO)",
          "CTAS.US": "Cintas(CTAS)", "ACN.US": "埃森哲"}

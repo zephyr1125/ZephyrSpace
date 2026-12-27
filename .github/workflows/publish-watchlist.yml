@@ -1,7 +1,7 @@
 name: Publish Finance watchlist
 on:
   push:
-    branches: [integration/cloud-20261225]
+    branches: [main]
     paths:
       - 'data/watchlist_*.json'
       - '.github/workflows/publish-watchlist.yml'
@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: integration/cloud-20261225
+          ref: main
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /data/watchlist_*.json
