@@ -12,9 +12,9 @@ from urllib.parse import urljoin, urlsplit
 
 from scripts.earnings_discovery import BEIJING, parse_cn_report_title
 
-NAMES = {"600036": "招商银行", "600690": "海尔智家", "600276": "恒瑞医药",
+NAMES = {"002142": "宁波银行", "600036": "招商银行", "600690": "海尔智家", "600276": "恒瑞医药",
          "688018": "乐鑫科技", "000999": "华润三九"}
-HOST = {"600036": "s3gw.cmbimg.cn", "600690": "smart-home.haier.com",
+HOST = {"002142": "www.nbcb.com.cn", "600036": "s3gw.cmbimg.cn", "600690": "smart-home.haier.com",
         "600276": "manager.wisdomir.com", "688018": "www.espressif.com",
         "000999": "www.999.com.cn"}
 IR = {"600036": "https://www.cmbchina.com/api/v1/cmbir/getPerformanceReport",
@@ -161,6 +161,50 @@ def cr999(get):
     return latest, len(rows)
 
 
+def nbcb(get):
+    """Follow the public periodic-report archive, including every numbered page."""
+    base = "https://www.nbcb.com.cn/about_nbcb/information_diclosure/periodic_report/"
+    rows, expected = [], None
+    for i in range(1, 51):
+        url = base if i == 1 else base + f"index_{i-1}.shtml?page={i}"
+        body = get(url, "html")
+        counts = tuple(int(re.search(key + rb"\s*=\s*(\d+);", body)[1])
+                       for key in (b"PAGE_COUNT", b"RECORD_COUNT"))
+        expected = expected or counts
+        page = [(t, urljoin(base, link)) for t, link in Links(body).links
+                if "/periodic_report/" in link and link.endswith(".shtml")]
+        require(counts == expected and page and all(href.startswith(base) for _, href in page),
+                "unstable_nbcb_page")
+        rows.extend(page)
+        if i == counts[0]:
+            break
+    require(i == counts[0] and len(rows) == counts[1] == len({u for _, u in rows}), "page_gap")
+    stamps = [date.fromisoformat(label[-10:]) for label, _ in rows]
+    require(stamps == sorted(stamps, reverse=True), "unordered_archive")
+    candidates = []
+    for (label, detail), stamp in zip(rows, stamps):
+        title = label[:-10]
+        require(not re.search("更正|修订|补充|取消|勘误|更新|撤回", title), "manual_revision_check")
+        # Check previous publication dates too, so a later reissue cannot hide a duplicate.
+        if stamp.year < stamps[0].year - 1:
+            break
+        require("宁波银行" in title, "manual_title")
+        if "摘要" in title or "英文" in title:
+            continue
+        target = parse_cn_report_title(title)
+        require(target, "unparsed_report")
+        candidates.append((target, title, detail, stamp))
+    require(candidates, "missing_full_report")
+    target, title, detail, published = max(candidates, key=lambda row: row[0][1])
+    require(published == stamps[0], "manual_latest_check")
+    require(sum(c[0] == target for c in candidates) == 1, "ambiguous_latest")
+    links = Links(get(detail, "html")).links
+    pdf, = {urljoin(detail, href) for name, href in links
+            if name == title and href.lower().endswith(".pdf")}
+    require(pdf.startswith(base), "unexpected_attachment")
+    return (target, published.isoformat(), title, pdf), len(rows)
+
+
 def hk_reference(get, start, day, target):
     url = ("https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime"
            f"&category=0&market=SEHK&stockId=1000260506&documentType=&fromDate={start:%Y%m%d}"
@@ -180,7 +224,9 @@ def inspect(get, code, start, day, hengrui=None):
     if code == "600276":
         require(hengrui and re.fullmatch(r"https://manager\.wisdomir\.com/files/760/[0-9/]+_\d+_tc\.pdf",
                                          hengrui), "issuer_link_required")
-    if code == "000999":
+    if code == "002142":
+        ((period, end), stamp, title, url), count = nbcb(get)
+    elif code == "000999":
         ((period, end), stamp, title, url), count = cr999(get)
     else:
         ((period, end), stamp, title), count = sse(get, code, start, day)
@@ -197,7 +243,8 @@ def inspect(get, code, start, day, hengrui=None):
     require(reference is None or body == reference, "hk_copy_differs")
     pdf_match(body, code, period, end)
     return dict(code=code, title=title, period=period, period_end=end, catalog_rows=count,
-                catalog_date=stamp, date_basis="IR path only" if code == "000999" else "SSEDATE",
+                catalog_date=stamp,
+                date_basis={"000999": "IR path only", "002142": "IR listing"}.get(code, "SSEDATE"),
                 url=url, sha256=sha256(body).hexdigest(), status="evidence_only")
 
 
